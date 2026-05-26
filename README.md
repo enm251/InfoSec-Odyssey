@@ -4,7 +4,7 @@
 
 ---
 
-## 🎮 Features
+## Features
 
 - **Cyber‑Hygiene Questing** – Simulated phishing, password cracking, and AI‑threat battles.
 - **Upgradeable Shop** – Earn credits and purchase tools (e.g., threat feed, IDS HUD, DNSSEC audit).
@@ -14,7 +14,7 @@
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 1. **Clone the repository**
    ```bash
