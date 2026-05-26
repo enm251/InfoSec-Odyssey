@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield RPG: Gamified Cyber Hygiene Platform featuring adaptive threat simulation, phishing detection, and password entropy challenges.">
+  <title>CyberShield RPG - Advanced Cyber Hygiene Academy</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Animated Particles / Matrix Grid -->
+  <div class="cyber-grid"></div>
+  <div class="glow-orbs">
+    <div class="orb primary"></div>
+    <div class="orb secondary"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- SIDEBAR: Player HUD -->
+    <aside class="sidebar-hud" id="sidebar-hud">
+      <div class="brand" style="justify-content: space-between; display: flex; align-items: center; width: 100%;">
+        <div onclick="switchTab('dashboard')" class="brand-interactive" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;" title="Go to Dashboard">
+          <div class="brand-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <span class="brand-name">CYBER<span class="highlight">SHIELD</span></span>
+        </div>
+        <div class="brand-actions" style="display: flex; align-items: center; gap: 0.25rem;">
+          <button class="sound-toggle-btn" id="sound-toggle-btn" title="Toggle Sound FX" style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.25rem; transition: color var(--trans-fast); outline: none; display: flex; align-items: center; justify-content: center;">
+            <svg class="sound-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+          <button class="collapse-toggle-btn" id="sidebar-collapse-btn" title="Collapse Sidebar" style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding: 0.25rem; transition: color var(--trans-fast); outline: none; display: flex; align-items: center; justify-content: center;">
+            <svg class="collapse-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-profile">
+        <div class="avatar-container">
+          <div class="avatar-glow"></div>
+          <div class="avatar" id="player-avatar"></div>
+          <div class="avatar-level-badge" id="avatar-level-badge">1</div>
+        </div>
+        <h3 class="player-name" id="player-name">Cyber Recruit</h3>
+        <p class="player-rank" id="player-rank">Rank: Initiate</p>
+      </div>
+
+      <!-- Stats System -->
+      <div class="hud-stats">
+        <div class="stat-card">
+          <div class="stat-header">
+            <span>LEVEL</span>
+            <span class="stat-value" id="player-level">1</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="xp-progress" style="width: 0%;"></div>
+          </div>
+          <div class="stat-footer">
+            <span id="xp-current">0</span> / <span id="xp-max">100</span> XP
+          </div>
+        </div>
+
+        <div class="quick-stats-row">
+          <div class="quick-stat">
+            <span class="qs-label">STREAK</span>
+            <span class="qs-val" id="player-streak">1 Day</span>
+          </div>
+          <div class="quick-stat">
+            <span class="qs-label">CREDITS</span>
+            <span class="qs-val" id="player-credits">0 SC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="hud-navigation">
+        <button class="nav-btn active" data-tab="dashboard" id="nav-dashboard">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg></span> <span class="btn-text">Dashboard</span>
+        </button>
+        <button class="nav-btn" data-tab="persona" id="nav-persona">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></span> <span class="btn-text">AI Threat Arena</span>
+        </button>
+        <button class="nav-btn" data-tab="phishing" id="nav-phishing">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span> <span class="btn-text">Phishing Lab</span>
+        </button>
+        <button class="nav-btn" data-tab="password" id="nav-password">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span> <span class="btn-text">Password Vault</span>
+        </button>
+        <button class="nav-btn" data-tab="shop" id="nav-shop">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></span> <span class="btn-text">Upgrade Shop</span>
+        </button>
+        <button class="nav-btn" id="sidebar-handbook-btn" style="border-color: rgba(245, 158, 11, 0.2); color: var(--color-amber);">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span> <span class="btn-text">Field Handbook</span>
+        </button>
+        <button class="console-trigger-btn" id="sidebar-console-toggle" style="margin-top: 1rem; border-color: rgba(0, 242, 254, 0.4); color: var(--color-cyan);">
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg></span> <span class="btn-text">Security Console</span>
+        </button>
+      </nav>
+
+      <!-- Badge Showcase -->
+      <div class="badge-showcase">
+        <h4>UNLOCKED BADGES</h4>
+        <div class="badge-grid" id="badge-grid">
+          <div class="badge-slot empty" title="Phish Buster - Spot 3 Phishing attempts perfectly">🎣</div>
+          <div class="badge-slot empty" title="Cipher Guard - Build a password requiring 1,000+ years to crack">🔐</div>
+          <div class="badge-slot empty" title="Social Engineer Deflector - Outsmart AI threat actors">🧠</div>
+          <div class="badge-slot empty" title="Security Champion - Achieve Level 5">🏆</div>
+        </div>
+      </div>
+
+      <!-- System Status Bar -->
+      <div class="system-status">
+        <div class="pulse-indicator online"></div>
+        <span>SHIELD ENGINE v2.6.1</span>
+      </div>
+    </aside>
+
+    <!-- MAIN VIEWPORT -->
+    <main class="main-content">
+      <div class="tab-panels-scroll">
+      
+        <!-- DASHBOARD TAB -->
+        <section class="tab-panel active" id="panel-dashboard">
+        <header class="panel-header">
+          <div>
+            <h1>Dashboard Overview</h1>
+            <p class="subtitle">Select a simulator below to upgrade your defensive skills.</p>
+          </div>
+          <div class="difficulty-indicator">
+            <span>Threat Severity Level: </span>
+            <span class="badge-diff level-1" id="difficulty-text">Tier 1 - Low</span>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <!-- Overview Cards -->
+          <div class="card card-wide welcome-card">
+            <div class="welcome-text">
+              <h2>Welcome to the Academy, Agent.</h2>
+              <p>Cybersecurity is not about reading boring manuals. It's about training your intuition in active combat. Engage the simulation arenas below, identify threat indicators, and protect the network.</p>
+              <button class="btn btn-primary" onclick="switchTab('persona')">Launch Training Arena</button>
+            </div>
+            <div class="welcome-stats">
+              <div class="w-stat">
+                <span class="w-stat-num" id="completed-count">0/12</span>
+                <span class="w-stat-label">Challenges Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Intel Tools Card -->
+          <div class="card card-wide intel-tools-card" id="intel-tools-container">
+            <div class="card-glow blue"></div>
+            <div class="intel-header">
+              <h3 style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                ACTIVE INTELLIGENCE CONTROLS
+              </h3>
+              <span class="status-tag pulse-cyan">ONLINE</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem; text-align: left;">
+              Invoke diagnostic telemetry, DNSSEC signatures verification, or toggle active intrusion alerts via these widgets or the console shell.
+            </p>
+            <div class="intel-tools-grid" id="intel-tools">
+              <button class="intel-tool-btn" id="tool-threatfeed" onclick="executeConsoleCommand('threatfeed')">
+                <span class="tool-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><circle cx="12" cy="20" r="2"></circle></svg></span>
+                <span class="tool-title">Threat Feed</span>
+                <span class="tool-desc">View real-time global exploits</span>
+              </button>
+              <button class="intel-tool-btn" id="tool-dnssec" onclick="openDnssecTool()">
+                <span class="tool-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
+                <span class="tool-title">DNSSEC Audit</span>
+                <span class="tool-desc">Cryptographically verify domains</span>
+              </button>
+              <button class="intel-tool-btn" id="tool-ids" onclick="executeConsoleCommand('ids')">
+                <span class="tool-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12" y2="17.01"></line></svg></span>
+                <span class="tool-title">IDS HUD</span>
+                <span class="tool-desc">Toggle network intrusion warnings</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage 1 Card -->
+          <div class="card stage-card active" id="stage-card-1">
+            <div class="card-glow blue"></div>
+            <div class="stage-header-row">
+              <span class="stage-tag">STAGE 01</span>
+              <span class="stage-progress" id="stage1-progress-label">0/5 Tasks</span>
+            </div>
+            <h3>Basic Awareness</h3>
+            <p>Establish basic defensive cyber hygiene. Spot obvious spam, basic attachments, and brute-force indicators.</p>
+            <div class="challenge-mission-list">
+              <button class="mission-btn" onclick="launchChallenge('chat', 'scammer')">Arena: Phish-bot (Scammer) <span class="chk-status" id="chk-scammer">[PENDING]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 0)">Lab: Email 1 (Security Freeze) <span class="chk-status" id="chk-phishing_0">[PENDING]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 1)">Lab: Email 2 (Billing Invoice) <span class="chk-status" id="chk-phishing_1">[PENDING]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 2)">Lab: Email 3 (DHL Delivery) <span class="chk-status" id="chk-phishing_2">[PENDING]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('password', 50)">Vault: Password (50 Bits) <span class="chk-status" id="chk-password_50">[PENDING]</span></button>
+            </div>
+          </div>
+
+          <!-- Stage 2 Card -->
+          <div class="card stage-card locked" id="stage-card-2">
+            <div class="card-glow purple"></div>
+            <div class="stage-header-row">
+              <span class="stage-tag">STAGE 02</span>
+              <span class="stage-progress" id="stage2-progress-label">0/5 Tasks</span>
+            </div>
+            <h3>Enterprise Perimeter</h3>
+            <p>Quarantine active corporate incidents. Outsmart ransomware demands and insider database access solicitations.</p>
+            <div class="challenge-mission-list">
+              <button class="mission-btn" onclick="launchChallenge('chat', 'ransomware')">Arena: LockOut (Ransomware) <span class="chk-status" id="chk-ransomware">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('chat', 'insider')">Arena: Ivy (Insider Threat) <span class="chk-status" id="chk-insider">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 3)">Lab: Email 4 (OneDrive Shared File) <span class="chk-status" id="chk-phishing_3">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 4)">Lab: Email 5 (HR Compliance) <span class="chk-status" id="chk-phishing_4">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('password', 75)">Vault: Password (75 Bits) <span class="chk-status" id="chk-password_75">[LOCKED]</span></button>
+            </div>
+          </div>
+
+          <!-- Stage 3 Card -->
+          <div class="card stage-card locked" id="stage-card-3">
+            <div class="card-glow emerald"></div>
+            <div class="stage-header-row">
+              <span class="stage-tag">STAGE 03</span>
+              <span class="stage-progress" id="stage3-progress-label">0/5 Tasks</span>
+            </div>
+            <h3>Critical Threat Defense</h3>
+            <p>Defend against advanced threat campaigns. Neutralize BEC wire scams, Slack/Teams hijacks, and OAuth consent leaks.</p>
+            <div class="challenge-mission-list">
+              <button class="mission-btn" onclick="launchChallenge('chat', 'ceo')">Arena: Mr. Sterling (CEO BEC) <span class="chk-status" id="chk-ceo">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('chat', 'teams_attacker')">Arena: Support-Bot (Teams Hijack) <span class="chk-status" id="chk-teams_attacker">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 5)">Lab: Email 6 (OAuth Zoom Grant) <span class="chk-status" id="chk-phishing_5">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 6)">Lab: Email 7 (Okta SSO Redirect) <span class="chk-status" id="chk-phishing_6">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('password', 100)">Vault: Password (100 Bits) <span class="chk-status" id="chk-password_100">[LOCKED]</span></button>
+            </div>
+          </div>
+
+          <!-- Stage 4 Card -->
+          <div class="card stage-card locked" id="stage-card-4">
+            <div class="card-glow rose" style="background-color: var(--color-rose);"></div>
+            <div class="stage-header-row">
+              <span class="stage-tag">STAGE 04</span>
+              <span class="stage-progress" id="stage4-progress-label">0/3 Tasks</span>
+            </div>
+            <h3>Advanced APT Deflection</h3>
+            <p>Deflect sophisticated targeted exploits, credential synchronization requests, and supplier billing hijacks.</p>
+            <div class="challenge-mission-list">
+              <button class="mission-btn" onclick="launchChallenge('chat', 'vendor')">Arena: Apex Billing (Vendor Hijack) <span class="chk-status" id="chk-vendor">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('email', 7)">Lab: Email 8 (MFA Sync Trigger) <span class="chk-status" id="chk-phishing_7">[LOCKED]</span></button>
+              <button class="mission-btn" onclick="launchChallenge('password', 120)">Vault: Password (120 Bits) <span class="chk-status" id="chk-password_120">[LOCKED]</span></button>
+            </div>
+          </div>
+
+          <!-- Leaderboard Card -->
+          <div class="card card-wide leaderboard-card" id="leaderboard-card-container">
+            <div class="card-glow purple"></div>
+            <div class="intel-header" style="margin-bottom: 0.5rem;">
+              <h3 style="font-family: var(--font-mono); font-size: 1.15rem; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                🏆 ACADEMY LEADERBOARD
+              </h3>
+              <span class="status-tag" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: var(--color-purple);">LIVE RANKS</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; text-align: left;">
+              Real-time training ranks and overall XP progression across cybersecurity recruits. Maintain your daily streak to climb.
+            </p>
+            <div class="leaderboard-list" id="leaderboard-list" style="display: flex; flex-direction: column; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; text-align: left;">
+              <!-- Dynamically populated via renderLeaderboard() -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- AI PERSONA ROLEPLAY TAB -->
+      <section class="tab-panel" id="panel-persona">
+        <header class="panel-header">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="btn btn-secondary back-btn" onclick="switchTab('dashboard')" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              Back
+            </button>
+            <div>
+              <h1>AI Threat Arena</h1>
+              <p class="subtitle">Defeat social engineering operators in real-time chat battles.</p>
+            </div>
+          </div>
+          <div class="persona-selector">
+            <label for="threat-persona-select">Opponent:</label>
+            <select id="threat-persona-select" class="cyber-select">
+              <option value="scammer">Phish-bot (Scammer)</option>
+              <option value="ransomware">LockOut (Ransomware Op)</option>
+              <option value="insider">Ivy (Insider Threat)</option>
+              <option value="ceo">Mr. Sterling (CEO Impersonator)</option>
+              <option value="teams_attacker">Support-Bot (Teams Hijack)</option>
+              <option value="vendor">Apex Billing (Vendor Hijack)</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="chat-layout">
+          <!-- Chat Window -->
+          <div class="chat-terminal">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-title" id="chat-partner-status">ENCRYPTED CONNECT - SECURE PORT</div>
+              <div class="threat-severity" id="chat-threat-level">THREAT LVL: LOW</div>
+            </div>
+
+            <!-- Combat HUD Stats -->
+            <div class="combat-hud-bars">
+              <div class="combat-bar-item player">
+                <div class="bar-info">
+                  <span class="bar-name">🛡️ Cyber-Shield Integrity</span>
+                  <span class="bar-value" id="player-integrity-val">100%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill player" id="player-integrity-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="combat-bar-item threat">
+                <div class="bar-info">
+                  <span class="bar-name" id="threat-influence-name">😈 Threat Influence</span>
+                  <span class="bar-value" id="threat-influence-val">100%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill threat" id="threat-influence-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages-box">
+              <!-- Dynamically populated messages -->
+            </div>
+
+            <!-- Choices Interface Panel -->
+            <div class="chat-input-panel">
+              <div class="input-header">YOUR RESPONSE OPTIONS:</div>
+              <div class="choices-container" id="choices-box">
+                <!-- Dynamically populated choices buttons -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar details inside Chat Tab -->
+          <div class="chat-profile-panel">
+            <div class="threat-profile-card">
+              <div class="threat-avatar" id="threat-avatar">🕵️‍♂️</div>
+              <h3 id="threat-name">Phish-bot</h3>
+              <p class="threat-type" id="threat-class">Class: Scammer</p>
+              <div class="divider"></div>
+              <p class="threat-desc" id="threat-desc">Uses psychological tricks, false security updates, and urgent requests to manipulate targets into revealing administrative authorization tokens.</p>
+            </div>
+
+            <div class="battle-log">
+              <h4>SESSION FEEDBACK Log</h4>
+              <div class="log-entries" id="battle-log-entries">
+                <div class="log-entry system">Initiating battle simulation. Read carefully and pick options.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHISHING DETECTOR TAB -->
+      <section class="tab-panel" id="panel-phishing">
+        <header class="panel-header">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="btn btn-secondary back-btn" onclick="switchTab('dashboard')" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              Back
+            </button>
+            <div>
+              <h1>Phishing Inspection Lab</h1>
+              <p class="subtitle">Toggle Inspector Mode to click and flag malicious anomalies in the email.</p>
+            </div>
+          </div>
+          <div class="phish-controls">
+            <button class="btn btn-secondary" id="prev-email-btn">Previous Email</button>
+            <span class="email-counter" id="email-index-text">Email 1/3</span>
+            <button class="btn btn-secondary" id="next-email-btn">Next Email</button>
+          </div>
+        </header>
+
+        <div class="phishing-grid">
+          <!-- Main Email Window -->
+          <div class="email-client">
+            <div class="email-header-bar">
+              <div class="email-buttons">
+                <span class="dot-btn close"></span>
+                <span class="dot-btn min"></span>
+                <span class="dot-btn max"></span>
+              </div>
+              <div class="email-title-text">Secure Mailbox Client v1.9</div>
+              <button class="btn btn-active-toggle" id="inspector-toggle">
+                🔬 INSPECTOR MODE: <span id="inspector-status-text">OFF</span>
+              </button>
+            </div>
+
+            <!-- Email Display -->
+            <div class="email-view" id="email-view-container">
+              <div class="email-meta-fields">
+                <div class="meta-row">
+                  <span class="meta-label">FROM:</span>
+                  <span class="meta-value inspectable" data-hotspot="sender" id="email-sender">security@acc-update-security-service.com</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">TO:</span>
+                  <span class="meta-value" id="email-receiver">agent@company.com</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">SUBJECT:</span>
+                  <span class="meta-value inspectable" data-hotspot="subject" id="email-subject">URGENT: Security Breach Detected - Access Suspended Immediately!</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">DATE:</span>
+                  <span class="meta-value" id="email-date">May 26, 2026</span>
+                </div>
+                <div class="meta-row" style="margin-top: 0.5rem; justify-content: flex-end;">
+                  <button class="btn-active-toggle" id="headers-toggle-btn" style="padding: 0.35rem 0.6rem; font-size: 0.7rem; border-radius: 6px;">🛡️ VIEW ENVELOPE HEADERS</button>
+                </div>
+                <div class="security-headers-box" id="security-headers-box" style="display: none; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-glow); padding: 0.75rem; border-radius: 8px; font-family: var(--font-mono); font-size: 0.7rem; margin-top: 0.5rem; line-height: 1.4; color: var(--text-secondary); max-height: 180px; overflow-y: auto;">
+                  <!-- Dynamically populated headers -->
+                </div>
+              </div>
+
+              <div class="email-body" id="email-body-content">
+                <p>Dear Employee,</p>
+                <p>We detected an unauthorized login attempt from IP Address 198.51.100.42. As a security precaution, your enterprise login has been temporarily frozen.</p>
+                <p>To restore access immediately and prevent deletion of corporate directories, please click the secure link below and verify your credentials within 24 hours:</p>
+                
+                <div class="action-box">
+                  <a href="#" class="email-link inspectable" data-hotspot="link" id="email-link">RESTORE ACCOUNT PORTAL</a>
+                </div>
+
+                <p>If you fail to complete this verification process, your workspace access credentials will be permanently disabled, and your team leaders will be notified of non-compliance.</p>
+                
+                <div class="email-signature inspectable" data-hotspot="signature" id="email-signature">
+                  <p>Sincerely,</p>
+                  <p><strong>IT Security Helpdesk Division</strong><br>Corporate Security Department</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Panel & Target Counters -->
+          <div class="phishing-info-panel">
+            <div class="phish-card progress-card">
+              <h3>INSPECTION METRICS</h3>
+              <div class="hotspots-found-hud">
+                <div class="stat-circle">
+                  <span id="hotspots-ratio">0/3</span>
+                  <label>Hotspots Identified</label>
+                </div>
+              </div>
+              <button class="btn btn-emerald w-full" id="submit-report-btn">Report Phishing Attempt</button>
+            </div>
+
+            <div class="phish-card findings-card">
+              <h3>INSPECTOR FEEDBACK</h3>
+              <div class="findings-list" id="findings-list-box">
+                <div class="empty-state-text">Enable <strong>Inspector Mode</strong> and click on suspicious elements in the email header or body to scan them for threats.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSWORD FORTIFIER TAB -->
+      <section class="tab-panel" id="panel-password">
+        <header class="panel-header">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="btn btn-secondary back-btn" onclick="switchTab('dashboard')" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              Back
+            </button>
+            <div>
+              <h1>Password Fortifier Lab</h1>
+              <p class="subtitle">Test your password's vulnerability against an AI-driven high-speed brute-force cracker.</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="password-layout">
+          <!-- Input & Feedback Panels -->
+          <div class="pass-creator-panel">
+            <div class="fortifier-card input-card">
+              <h3>CONSTRUCT YOUR PASSPHRASE</h3>
+              <div class="input-wrapper">
+                <input type="password" class="cyber-input" id="password-input" placeholder="Type a password here...">
+                <button class="toggle-visibility-btn" id="toggle-pass-visibility">👁️</button>
+              </div>
+              
+              <!-- Live meters -->
+              <div class="strength-meter-box">
+                <div class="meter-labels">
+                  <span>Entropy Strength:</span>
+                  <span id="strength-label">Very Weak</span>
+                </div>
+                <div class="strength-meter-bar">
+                  <div class="strength-meter-fill" id="strength-meter-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Vulnerability Checklist -->
+              <div class="vulnerability-checklist">
+                <h4>SECURITY REQUIREMENTS CHECK</h4>
+                <ul>
+                  <li id="req-length" class="req-item fail">❌ Minimum 12 characters (Recommended: 16+)</li>
+                  <li id="req-case" class="req-item fail">❌ Uses both Uppercase and Lowercase characters</li>
+                  <li id="req-digit" class="req-item fail">❌ Includes numbers (0-9)</li>
+                  <li id="req-symbol" class="req-item fail">❌ Includes special symbols (@, #, $, etc.)</li>
+                  <li id="req-dictionary" class="req-item pass">✔️ Free of common sequences (e.g., "123456", "qwerty")</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Educational advice cards -->
+            <div class="fortifier-card advice-card">
+              <h3>DEFENSIVE ADVICE</h3>
+              <div class="advice-content" id="password-advice-box">
+                <p class="highlight-advice">💡 <strong>Try a Passphrase:</strong> Rather than picking a single word with complex symbols (which are hard to remember and easily guessed by automated dictionary lists), connect <strong>four or five random, unrelated words</strong> (e.g., <code>correct horse battery staple</code>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visualization / Brute force analytics -->
+          <div class="pass-analytics-panel">
+            <div class="analytics-card metric-card">
+              <h3>AI BRUTE-FORCE SIMULATOR</h3>
+              <p class="desc">Simulates a high-performance botnet cluster performing <strong>10,000,000,000 (10 Billion)</strong> guesses per second.</p>
+              
+              <div class="crack-time-display">
+                <label>Estimated Cracking Time</label>
+                <div class="crack-time" id="crack-time-value">Instantaneous</div>
+              </div>
+
+              <div class="crack-gauge-container">
+                <svg viewBox="0 0 100 100" class="dial-svg">
+                  <circle cx="50" cy="50" r="40" class="dial-bg"></circle>
+                  <circle cx="50" cy="50" r="40" class="dial-fill" id="dial-fill-meter" stroke-dasharray="251" stroke-dashoffset="251"></circle>
+                </svg>
+                <div class="dial-text" id="dial-percentage">0%</div>
+              </div>
+            </div>
+
+            <div class="analytics-card entropy-details">
+              <h3>MATHEMATICAL ENTROPY</h3>
+              <table class="entropy-table">
+                <tr>
+                  <td>Character Pool Size (L):</td>
+                  <td id="val-pool-size">0</td>
+                </tr>
+                <tr>
+                  <td>Password Length (N):</td>
+                  <td id="val-pass-length">0</td>
+                </tr>
+                <tr>
+                  <td>Total Key Space (L<sup>N</sup>):</td>
+                  <td id="val-keyspace" class="monotext">0</td>
+                </tr>
+                <tr>
+                  <td>Entropy Score:</td>
+                  <td id="val-entropy" class="monotext highlight-text">0 Bits</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEFENSIVE UPGRADES SHOP -->
+      <section class="tab-panel" id="panel-shop">
+        <header class="panel-header">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="btn btn-secondary back-btn" onclick="switchTab('dashboard')" style="padding: 0.35rem 0.6rem; font-size: 0.75rem; display: flex; align-items: center; gap: 0.25rem;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              Back
+            </button>
+            <div>
+              <h1>Defensive Upgrade Shop</h1>
+              <p class="subtitle">Purchase security protocols and agents to increase your defensive resilience.</p>
+            </div>
+          </div>
+          <div class="shop-credits-hud">
+            <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary);">Available Balance: </span>
+            <span class="badge-diff level-2" id="shop-credits-balance" style="font-family: var(--font-mono); font-size: 0.85rem;">🪙 0 SC</span>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <!-- Item 1: MFA -->
+          <div class="card shop-card-item">
+            <div class="card-glow purple"></div>
+            <div class="module-icon purple">🔑</div>
+            <h3>Multi-Factor Auth (MFA)</h3>
+            <p>Provides a second chance layer. Revives Shield Integrity to 50% automatically if compromised in the AI Threat Arena.</p>
+            <div class="module-meta">
+              <span id="inv-mfa">Owned: 0</span>
+              <span class="xp-reward" style="color: var(--color-purple);">🪙 100 SC</span>
+            </div>
+            <button class="btn btn-purple" onclick="buyUpgrade('mfa', 100)">Purchase Upgrade</button>
+          </div>
+
+          <!-- Item 2: Secure Email Gateway -->
+          <div class="card shop-card-item">
+            <div class="card-glow blue"></div>
+            <div class="module-icon blue">🛡️</div>
+            <h3>Secure Email Gateway</h3>
+            <p>Filters incoming connections. Automatically analyzes and reveals 1 random threat hotspot in the Phishing Lab.</p>
+            <div class="module-meta">
+              <span id="inv-firewall">Owned: 0</span>
+              <span class="xp-reward" style="color: var(--color-cyan);">🪙 150 SC</span>
+            </div>
+            <button class="btn btn-blue" onclick="buyUpgrade('firewall', 150)">Purchase Upgrade</button>
+          </div>
+
+          <!-- Item 3: Anti-Ransomware Agent -->
+          <div class="card shop-card-item">
+            <div class="card-glow emerald"></div>
+            <div class="module-icon emerald">🦠</div>
+            <h3>Anti-Ransomware Agent</h3>
+            <p>Performs real-time heuristic monitoring. Reduces damage received in the AI Threat Arena by 50%.</p>
+            <div class="module-meta">
+              <span id="inv-antimalware">Owned: 0</span>
+              <span class="xp-reward" style="color: var(--color-emerald);">🪙 200 SC</span>
+            </div>
+            <button class="btn btn-emerald" onclick="buyUpgrade('antimalware', 200)">Purchase Upgrade</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem; margin-bottom: 1.5rem; text-align: left;">
+          <h2 style="font-family: var(--font-display); color: var(--color-cyan); font-weight: 600; font-size: 1.5rem;">System Firmware Upgrades</h2>
+          <p class="subtitle" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Permanent firmware enhancements for your defensive modules.</p>
+        </div>
+
+        <div class="dashboard-grid" id="panel-upgrades">
+          <!-- Dynamically populated via renderUpgrades() -->
+        </div>
+      </section>
+    </div>
+
+      <!-- GLOBAL CONSOLE DRAWER -->
+      <div class="console-drawer collapsed" id="console-drawer">
+        <div class="console-drawer-header" id="console-drawer-header">
+          <div class="console-header-left">
+            <span class="console-dot green"></span>
+            <span class="console-title">📟 INCIDENT RESPONSE SECURITY CONSOLE</span>
+          </div>
+          <div class="console-header-right">
+            <span class="console-hint">Press Ctrl+\ to toggle</span>
+            <button class="console-toggle-btn" id="console-drawer-toggle">▲ EXPAND CONSOLE</button>
+          </div>
+        </div>
+        <div class="console-drawer-content">
+          <div class="console-body" id="console-output-box">
+            <div class="console-line system">[SYSTEM INITIALIZED] Shield-OS Command Console v2.0.0</div>
+            <div class="console-line system">Type 'help' to review directory lookup, network tracking, and OSINT verification tools.</div>
+          </div>
+          <div class="console-input-row">
+            <span class="console-prompt">admin@shield-os:~$</span>
+            <input type="text" class="console-input-field" id="console-input" autocomplete="off" placeholder="Run security command...">
+          </div>
+          <div class="console-suggestions" id="console-suggestions" style="display: flex; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.7rem; font-family: var(--font-mono); background: rgba(0,0,0,0.3); border-top: 1px solid rgba(0, 242, 254, 0.05); color: var(--text-secondary); align-items: center; min-height: 20px;">
+            <span style="color: var(--color-cyan); font-weight: bold; margin-right: 0.25rem;">HINTS:</span>
+            <div id="console-suggestions-list" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <!-- Dynamically populated via updateConsoleSuggestions() -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JUST-IN-TIME FEEDBACK MODAL -->
+  <div class="modal-backdrop" id="feedback-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Scenario Result</h2>
+        <button class="modal-close-btn" id="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-icon-badge" id="modal-badge-icon">💡</div>
+        <div class="modal-text-content" id="modal-text-content">
+          <!-- Dynamic result description -->
+        </div>
+        <div class="modal-xp-gain" id="modal-xp-gain">+0 XP</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="modal-action-btn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOC ANALYST INCIDENT REPORT MODAL -->
+  <div class="modal-backdrop" id="incident-report-modal">
+    <div class="modal-card incident-report-card">
+      <div class="modal-header">
+        <h2>📟 SOC INCIDENT INVESTIGATION REPORT</h2>
+        <button class="modal-close-btn" id="close-report-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-instructions" style="margin-bottom: 1.25rem; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+          Fill out the incident details gathered from your investigation database (WHOIS, DNS, netstat, directory lookups) to submit for security audit review. Need assistance? <a href="#" id="report-open-handbook-btn" style="color: var(--color-amber); text-decoration: underline; font-weight: bold; cursor: pointer;">Open Field Handbook 📖</a>
+        </p>
+        
+        <div class="report-form-group" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.35rem;">
+          <label for="report-category" style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-cyan);">Incident Threat Category:</label>
+          <select id="report-category" class="cyber-select form-input" style="width: 100%; box-sizing: border-box;">
+            <option value="">-- Select Category --</option>
+            <option value="phishing">Phishing Campaign Attempt</option>
+            <option value="impersonation">Social Engineering / Tech Support Impersonation</option>
+            <option value="ransomware">Ransomware Endpoint Attack</option>
+            <option value="insider">Insider Threat / Data Solicitation</option>
+            <option value="bec">CEO Fraud / BEC Compromise</option>
+            <option value="hijack">Collaboration Account Hijack</option>
+          </select>
+        </div>
+
+        <div class="report-form-group" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.35rem;">
+          <label for="report-domain" style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-cyan);">Offending Domain / Email Address:</label>
+          <input type="text" id="report-domain" class="cyber-input form-input" placeholder="e.g. maliciousthreat.com (or N/A)" autocomplete="off" style="width: 100%; box-sizing: border-box;">
+        </div>
+
+        <div class="report-form-group" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.35rem;">
+          <label for="report-ip" style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-cyan);">Offending Attack Vector IP:</label>
+          <input type="text" id="report-ip" class="cyber-input form-input" placeholder="e.g. 192.168.1.100 (or N/A)" autocomplete="off" style="width: 100%; box-sizing: border-box;">
+        </div>
+
+        <div class="report-form-group" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.35rem;">
+          <label for="report-clue" style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-cyan);">Primary Verification Clue Checked:</label>
+          <select id="report-clue" class="cyber-select form-input" style="width: 100%; box-sizing: border-box;">
+            <option value="">-- Select Primary Evidence --</option>
+            <option value="whois_age">Newly Registered Domain Age Check (< 7 Days via WHOIS)</option>
+            <option value="dns_align">DNS Authentication / Alignment Failure (SPF / DMARC fail)</option>
+            <option value="directory_mismatch">Mismatched Intranet Employee Profile / Department</option>
+            <option value="netstat_socket">Suspicious Socket Connection Active (netstat)</option>
+            <option value="intuition">None / Pure Suspicion</option>
+          </select>
+        </div>
+
+        <div class="report-form-group" style="margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.35rem;">
+          <label for="report-action" style="font-size: 0.75rem; font-family: var(--font-mono); color: var(--color-cyan);">Mitigation Action Taken:</label>
+          <select id="report-action" class="cyber-select form-input" style="width: 100%; box-sizing: border-box;">
+            <option value="">-- Select Mitigation Action --</option>
+            <option value="firewall_block">Perimeter Firewall IP Blacklisted</option>
+            <option value="isolate_host">Isolated Workstation Network Adapter</option>
+            <option value="deny_request">Access Request / Intranet Ticket Denied</option>
+            <option value="rotate_creds">Rotated User Credentials & Session Tokens</option>
+            <option value="registrar_report">Reported Lookalike Domain to Registrar</option>
+          </select>
+        </div>
+
+        <!-- Validation Feedbacks -->
+        <div id="report-feedback-box" class="report-feedback-message" style="display: none; padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; margin-top: 1rem; line-height: 1.4;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-emerald" id="submit-report-soc-btn" style="width: 100%;">Submit Incident Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDS HUD OVERLAY -->
+  <div class="ids-hud-overlay" id="ids-hud">
+    <div class="ids-hud-header">
+      <h4>🚨 IDS MONITOR: ACTIVE</h4>
+      <div class="ids-pulse"></div>
+    </div>
+    <div class="ids-hud-content" id="ids-hud-alerts">
+      <div class="ids-alert-item">
+        <span class="ids-alert-time">SYSTEM STATUS: INITIALIZED</span>
+        <div class="ids-alert-msg">Intrusion Detection System listening on interface enp3s0...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THREAT FEED MODAL -->
+  <div class="modal-backdrop" id="threatfeed-modal">
+    <div class="modal-card threatfeed-card">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(0, 242, 254, 0.3);">
+        <h2 style="color: var(--color-cyan); font-family: var(--font-mono); display: flex; align-items: center; gap: 0.5rem;">📡 ACTIVE THREAT FEED TELEMETRY</h2>
+        <button class="modal-close-btn" id="close-threatfeed-btn">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height: 400px; overflow-y: auto; text-align: left;">
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+          Indicators of Compromise (IoC) synced from CISA, AlienVault OTX, and internal security gateways. Use these details for your Incident Reports.
+        </p>
+        <div class="threatfeed-list" id="threatfeed-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      <div class="modal-footer" style="border-top: 1px solid rgba(0, 242, 254, 0.1);">
+        <button class="btn btn-blue" id="refresh-threatfeed-btn" style="width: 100%;">Sync Telemetry Feed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIELD HANDBOOK MODAL -->
+  <div class="modal-backdrop" id="handbook-modal">
+    <div class="modal-card" style="max-width: 700px !important; border-color: rgba(245, 158, 11, 0.3); box-shadow: 0 0 35px rgba(245, 158, 11, 0.15);">
+      <div class="modal-header" style="border-bottom: 1px solid rgba(245, 158, 11, 0.3);">
+        <h2 style="color: var(--color-amber); font-family: var(--font-mono); display: flex; align-items: center; gap: 0.5rem;">📖 INCIDENT RESPONSE FIELD HANDBOOK</h2>
+        <button class="modal-close-btn" id="close-handbook-btn">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height: 480px; overflow-y: auto; text-align: left; line-height: 1.5; font-size: 0.8rem; color: var(--text-primary);">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">Use this official guide to cross-reference forensic telemetry (WHOIS, DNS, and IP sockets) and compile accurate SOC Incident Reports.</p>
+        
+        <h3 style="color: var(--color-amber); font-family: var(--font-mono); margin-top: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.25rem;">🔍 1. SENDER DOMAIN EVALUATION</h3>
+        <p>Analyze sender domains using the <code>whois [domain]</code> command. Suspicious indicators include:</p>
+        <ul>
+          <li><strong>Domain Age:</strong> Registered within the last 7 days (often "Today" or "4 Days Ago"). Attackers spin up lookalike domains for targeted campaigns.</li>
+          <li><strong>Registrar Privacy:</strong> Anonymous registrars (e.g. NameCheap Proxy, Reg.ru Proxy) hiding owner identities.</li>
+        </ul>
+
+        <h3 style="color: var(--color-amber); font-family: var(--font-mono); margin-top: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.25rem;">🔒 2. DNS RECORD & SIGNATURE AUDITS</h3>
+        <p>Run <code>dns [domain]</code> and <code>dnssec [domain]</code> to inspect security protocols:</p>
+        <ul>
+          <li><strong>SPF (Sender Policy Framework):</strong> Defines which IP ranges can send emails. <code>+all</code> is an <em>Open Relay warning</em> allowing any server to spoof the email.</li>
+          <li><strong>DMARC Alignment:</strong> If DMARC record is missing or SPF/DKIM validation reports failure in email headers, the message is spoofed.</li>
+          <li><strong>DNSSEC Signature:</strong> Cryptographically validates zones. Validated domains show secure key tags, while spoofed ones report <em>Zone Signatures Missing</em>.</li>
+        </ul>
+
+        <h3 style="color: var(--color-amber); font-family: var(--font-mono); margin-top: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.25rem;">📟 3. THREAT CATEGORIES & CONTAINMENT</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--color-cyan);">
+              <th style="padding: 0.5rem; text-align: left;">Category</th>
+              <th style="padding: 0.5rem; text-align: left;">Forensic Indicator</th>
+              <th style="padding: 0.5rem; text-align: left;">Mitigation Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td style="padding: 0.5rem; font-weight: bold; color: var(--text-primary);">Phishing Attempt</td>
+              <td style="padding: 0.5rem; color: var(--text-secondary);">Spoofed lookalike external domains, alignment failures.</td>
+              <td style="padding: 0.5rem; color: var(--color-emerald);">Report to Registrar</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td style="padding: 0.5rem; font-weight: bold; color: var(--text-primary);">Impersonation</td>
+              <td style="padding: 0.5rem; color: var(--text-secondary);">Outbound active socket to malicious Tor server in netstat.</td>
+              <td style="padding: 0.5rem; color: var(--color-emerald);">Firewall IP Block</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td style="padding: 0.5rem; font-weight: bold; color: var(--text-primary);">Ransomware</td>
+              <td style="padding: 0.5rem; color: var(--text-secondary);">Active C2 communication streams, file encryption warnings.</td>
+              <td style="padding: 0.5rem; color: var(--color-emerald);">Isolate Workstation Adapter</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td style="padding: 0.5rem; font-weight: bold; color: var(--text-primary);">Insider Threat</td>
+              <td style="padding: 0.5rem; color: var(--text-secondary);">Employee department mismatches, unauthorized data access.</td>
+              <td style="padding: 0.5rem; color: var(--color-emerald);">Deny Request / Rotated Creds</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+              <td style="padding: 0.5rem; font-weight: bold; color: var(--text-primary);">CEO Fraud / BEC</td>
+              <td style="padding: 0.5rem; color: var(--text-secondary);">Urgent, confidential billing updates bypassing protocols.</td>
+              <td style="padding: 0.5rem; color: var(--color-emerald);">Deny Request / Report Domain</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer" style="border-top: 1px solid rgba(245, 158, 11, 0.1);">
+        <button class="btn" id="acknowledge-handbook-btn" style="width: 100%; background: var(--color-amber); color: var(--bg-deep); font-weight: 700;">Acknowledge Guidance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL UP OVERLAY -->
+  <div class="level-up-overlay" id="levelup-overlay">
+    <div class="levelup-card">
+      <div class="glitch-title">LEVEL UP</div>
+      <div class="new-level-circle" id="new-level-number">2</div>
+      <p>Your tactical awareness ranking has increased!</p>
+      <div class="unlocked-feature" id="levelup-message">You unlocked Tier 2 Threat Simulator node access.</div>
+      <button class="btn btn-primary" id="levelup-close-btn">Acknowledge</button>
+    </div>
+  </div>
+
+  <!-- JavaScript App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

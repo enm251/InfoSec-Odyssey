@@ -1,0 +1,81 @@
+# Project Progress Tracker
+
+- `[x]` **Phase 1: Project Setup & Documentation**
+  - `[x]` Create detailed architecture design ([architecture.md](file:///home/wick/Documents/agy/architecture.md))
+  - `[x]` Set up tracking task list ([task.md](file:///home/wick/Documents/agy/task.md))
+- `[x]` **Phase 2: Core Skeleton and HTML Layout**
+  - `[x]` Build container structure, sidebar, HUD/Status bar, and game viewports in [index.html](file:///home/wick/Documents/agy/index.html)
+- `[x]` **Phase 3: Design System & Styling (CSS)**
+  - `[x]` Establish base themes (Midnight Dark theme, neon glow utilities, glassmorphic panels) in [style.css](file:///home/wick/Documents/agy/style.css)
+  - `[x]` Design active components (XP bars, badge showcases, chat bubbles, email nodes, password meters)
+  - `[x]` Implement fluid screen-transition animations
+- `[x]` **Phase 4: Game Engine & Logic (JavaScript)**
+  - `[x]` Core State Engine: Manage XP, player level, badge list, and current game mode in [app.js](file:///home/wick/Documents/agy/app.js)
+  - `[x]` AI Persona Chat Simulator: Build branching interactive conversation nodes, threat level scaling, and real-time choice feedback
+  - `[x]` Phishing Inspector Game: Build mock inbox, add click-to-analyze linkages, display red-flag hints, and manage scoring
+  - `[x]` Password Strength Simulator: Write strength scoring metrics, estimate cracking times, and animate the feedback HUD
+- `[x]` **Phase 5: Refinement & Validation**
+  - `[x]` Verify fluid responsiveness and layout scaling across screen resolutions
+  - `[x]` Test edge cases in state management (leveling up, high scores, restart flows)
+  - `[x]` Add helpful comments and ensure clean, maintainable structure for Vercel deployment
+- `[x]` **Phase 6: Advanced RPG Cyber-Shield Upgrade**
+  - `[x]` Update layout elements in [index.html](file:///home/wick/Documents/agy/index.html) (add Shop viewport, CLI prompt card, and combat health-bars)
+  - `[x]` Implement styles in [style.css](file:///home/wick/Documents/agy/style.css) (glowing HP bars, shop item grids, terminal console)
+  - `[x]` Code core logic upgrades in [app.js](file:///home/wick/Documents/agy/app.js) (credits inventory, terminal command string parsing, and battle log loops)
+  - `[x]` Perform testing and manual verification of RPG expansion features
+- `[x]` **Phase 7: Campaign Stages & Unlock Gates**
+  - `[x]` Replace simple dashboard layout with interactive Campaign Stage Cards in [index.html](file:///home/wick/Documents/agy/index.html)
+  - `[x]` Design stage locks and campaign timelines in [style.css](file:///home/wick/Documents/agy/style.css)
+  - `[x]` Code challenge-to-stage mappings and gate validation checks in [app.js](file:///home/wick/Documents/agy/app.js)
+  - `[x]` Verify lock gates prevent playing future stages before completing 3 previous tasks
+- `[x]` **Phase 8: Expanded Upgrade Shop & Active Intel Tools**
+  - `[x]` Design premium HTML layout for upgrades panel and active intel tools container in [index.html](file:///home/wick/Documents/agy/index.html)
+  - `[x]` Add styling for upgrades card, active intel tools grid, and floating IDS HUD in [style.css](file:///home/wick/Documents/agy/style.css)
+  - `[x]` Implement dynamic rendering of shop upgrades, handle custom console commands (`threatfeed`, `dnssec`, `ids`) in [app.js](file:///home/wick/Documents/agy/app.js)
+  - `[x]` Connect upgrades to gameplay (VPN starting threat modifier, Firewall passive mitigation) and persistent state save/load
+  - `[x]` Perform code compilation syntax checks and validation
+- `[x]` **Phase 9: Campaign Extension & New Stage 4 Challenges**
+  - `[x]` Design Stage 4 campaign card in HTML layout
+  - `[x]` Implement supplier billing compromise (BEC) dialogue tree for Apex Billing opponent
+  - `[x]` Add inspectable MFA sync phishing scenario email to lab database
+  - `[x]` Integrate 120 Bits password entropy requirement validation milestones
+  - `[x]` Perform compile-time validation syntax check for all javascript structures
+- `[x]` **Phase 10: Advanced Gamification & Assistance System**
+  - `[x]` Procedural Web Audio API sound synthesis (hover, click, success, damage, level-up) with toggle mute
+  - `[x]` Dynamic Academy Leaderboard relative to player's live total XP progression
+  - `[x]` Reference Field Handbook modal detailing evaluation metrics, signature audits, and mitigation matrices
+  - `[x]` Integrated inline guide helper links directly in Incident Reports
+  - `[x]` Verified compilation and ran DOM mock gameplay interaction tests
+- `[x]` **Phase 11: Professional Layout & Interactive Sidebar HUD**
+  - `[x]` Upgraded sidebar to support smooth scrollability (`overflow-y: auto`) with styled scrollbars
+  - `[x]` Implemented collapsible sidebar toggle layout (shrinking width to 84px and hiding text labels)
+  - `[x]` Added neon level indicator bubble overlay on player avatar container
+  - `[x]` Configured state persistence in `localStorage` for sidebar collapse state
+  - `[x]` Validated HTML/CSS layout and verified test compliance
+- `[x]` **Phase 12: Emoji Minimization & SVG Assets Upgrade**
+  - `[x]` Replaced sidebar navigation tab emojis with modern vector SVG elements
+  - `[x]` Replaced system controls (speaker toggle, collapse chevron) with inline SVGs
+  - `[x]` Replaced rank-progression and threat-actor avatars with initials and clean SVG outlines
+  - `[x]` Replaced leaderboard trophy emojis with styled color-coded rank text (1st, 2nd, 3rd)
+  - `[x]` Upgraded badge showcase icons from emojis to vector lines
+  - `[x]` Verified compilation and verified mock-DOM interaction scripts
+- `[x]` **Phase 13: Console Autocomplete & Target Hints Engine**
+  - `[x]` Integrated dynamic suggestion drawer beneath the terminal input line
+  - `[x]` Implemented real-time commands suggestion filter matching user input prefix
+  - `[x]` Configured automatic target extraction from stage databases to suggest active inspectable domains/IPs
+  - `[x]` Programmed interactive click-to-autofill badges for suggestions to eliminate user typing friction
+  - `[x]` Validated code compilation and verified gameplay script tests
+- `[x]` **Phase 14: Interactive UI, Back Buttons, & Emoji-free Stages**
+  - `[x]` Add brand name click handler to switch to dashboard
+  - `[x]` Add player profile name click handler to open rename prompt
+  - `[x]` Add Back buttons (← Back) to each challenge view panel header in index.html
+  - `[x]` Add interactive toggle behavior for terminal console button in sidebar (re-clicking closes console)
+  - `[x]` Strip all emojis from challenge button titles and status tags in index.html
+  - `[x]` Declare console error tracking and conditional syntax guides inside updateConsoleSuggestions
+  - `[x]` Verify syntax and run tests
+
+
+
+
+
+
