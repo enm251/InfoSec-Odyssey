@@ -28,7 +28,7 @@
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 InfoSec-Odyssey/
@@ -44,7 +44,7 @@ InfoSec-Odyssey/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Feel free to fork the repo, make improvements (new challenges, UI tweaks, bug fixes) and submit a pull request.  Please keep the black‑and‑green aesthetic consistent with the existing design.
 

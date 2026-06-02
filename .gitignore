@@ -24,3 +24,10 @@ yarn-error.log
 # Any secret keys or credentials
 *.key
 *.pem
+
+# Local dev/planning documents
+architecture.md
+implementation_plan.md
+task.md
+walkthrough.md
+
