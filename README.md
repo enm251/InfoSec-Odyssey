@@ -1,10 +1,12 @@
-# InfoSec Odyssey 🚀
+# InfoSec Odyssey
 
 **InfoSec Odyssey** is an interactive, browser-based RPG designed to teach practical cyber-hygiene and Threat Operations (SecOps) through hands-on challenges. Players step into the shoes of a **Security Operations Center (SOC) Analyst**, managing threat responses, conducting investigations, and utilizing terminal-based commands inside a sleek, dark terminal UI.
 
+**Live Demo:** [https://infosec-odyssey.vercel.app/](https://infosec-odyssey.vercel.app/)
+
 ---
 
-## 🎮 The Gameplay Experience
+## The Gameplay Experience
 
 You are charged with defending the organization's perimeter from active threat vectors. Earn **Shield Credits (SC)** by successfully identifying attacks, hardening system endpoints, and defeating adversaries in the AI Arena. 
 
@@ -16,7 +18,7 @@ You are charged with defending the organization's perimeter from active threat v
 
 ---
 
-## 🛠️ Security Shell (Console Commands)
+## Security Shell (Console Commands)
 
 The interactive terminal supports realistic administration and security tools. Type `help` in the game console to view them, or use the guide below:
 
@@ -24,7 +26,7 @@ The interactive terminal supports realistic administration and security tools. T
 | :--- | :--- | :--- |
 | `help` | `help` | View administrative utility commands and descriptions. |
 | `systeminfo` | `systeminfo` | Inspect system specs, current rank/level, and gear inventory. |
-| `netstat` | `netstat` | Scan active socket connections & identify rogue IP streams. |
+| `netstat` | `netstat` | Scan active socket connections and identify rogue IP streams. |
 | `block` | `block [ip]` | Blacklist and block a malicious threat IP on the perimeter firewall. |
 | `lookup` | `lookup [name]` | Query the employee database to verify credentials. |
 | `whois` | `whois [domain/ip]` | Run a WHOIS query to check domain registration date and ISP data. |
@@ -38,20 +40,20 @@ The interactive terminal supports realistic administration and security tools. T
 
 ---
 
-## 🛒 Tactical Shop & Inventory
+## Tactical Shop & Inventory
 
 Exchange your earned **Shield Credits (SC)** for defensive modules to automatically protect your systems or unlock terminal protocols:
 
-- **MFA Tokens** 🔑: Prevents credential hijacking and unauthorized authorization flows.
-- **Email Gateway Filters** 🛡️: Automatically filters obvious phishing payloads.
-- **Anti-Ransomware Agents** 💾: Employs heuristic analysis to prevent endpoint encryption.
-- **Threat Feed Intel** 📰: Unlocks the `threatfeed` command to query known-malicious hosts.
-- **DNSSEC Audit Tool** 🌐: Unlocks the `dnssec` command to verify domain authenticity.
-- **IDS HUD Module** 🚨: Unlocks the `ids` command to overlay a visual network intrusion radar.
+- **MFA Tokens**: Prevents credential hijacking and unauthorized authorization flows.
+- **Email Gateway Filters**: Automatically filters obvious phishing payloads.
+- **Anti-Ransomware Agents**: Employs heuristic analysis to prevent endpoint encryption.
+- **Threat Feed Intel**: Unlocks the `threatfeed` command to query known-malicious hosts.
+- **DNSSEC Audit Tool**: Unlocks the `dnssec` command to verify domain authenticity.
+- **IDS HUD Module**: Unlocks the `ids` command to overlay a visual network intrusion radar.
 
 ---
 
-## 🦠 Threat Profiles
+## Threat Profiles
 
 Defend against complex, simulated adversaries:
 - **Impersonator / Scammer**: Employs rogue domains (`corporate-it-support.net`) to steal credentials.
@@ -62,16 +64,16 @@ Defend against complex, simulated adversaries:
 
 ---
 
-## ⚙️ Tech Stack & Implementation
+## Tech Stack & Implementation
 
 - **Frontend**: Single-page application built using semantic **HTML5** and responsive **CSS3**.
-- **Styles**: Vanilla CSS utilizing design variables for custom glassmorphism, black‑and‑green CRT scan-line aesthetics, and reactive cyber-hud dashboard grids.
+- **Styles**: Vanilla CSS utilizing design variables for custom glassmorphism, black-and-green CRT scan-line aesthetics, and reactive cyber-hud dashboard grids.
 - **Logic Engine**: Vanilla ES6+ Javascript handling state management, mock database queries, interactive regex autocomplete, and real-time combat simulations.
 - **No Dependencies**: Lightweight, secure, fast, and completely client-side. Works on any browser out of the box.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 1. **Clone the repository**
    ```bash
